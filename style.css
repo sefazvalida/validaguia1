@@ -1,0 +1,175 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    background: #fff;
+    font-size: 14px;
+}
+
+/* Cabeçalho */
+
+.topo {
+    height: 69px;
+    background: #ededed;
+    border-top: 3px solid #e2e2e2;
+    border-bottom: 6px solid #00834b;
+}
+
+.topo-conteudo {
+    width: min(100% - 40px, 1124px);
+    height: 60px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+}
+
+.topo img {
+    width: 161px;
+    height: 51px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* Área principal */
+
+.pagina {
+    width: min(100% - 40px, 1124px);
+    margin: 37px auto 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+}
+
+/* Linha abaixo do título */
+
+.linha-titulo {
+    height: 2px;
+    margin-top: 11px;
+    width: 100%;
+    background: linear-gradient(
+        to right,
+        #e5a21a 0 207px,
+        #dedede 207px 100%
+    );
+}
+
+/* Formulário */
+
+#consulta-form {
+    width: 303px;
+    max-width: 100%;
+    margin: 30px 0 0 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    display: block;
+    width: 303px;
+    max-width: 100%;
+    height: 30px;
+    padding: 4px 8px;
+    border: 1px solid #c9c9c9;
+    border-radius: 0;
+    background: #fff;
+    font-size: 14px;
+}
+
+/* Botão */
+
+button {
+    margin-top: 20px;
+    min-width: 86px;
+    height: 35px;
+    padding: 0 12px;
+    color: #333;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f5f5f5;
+}
+
+.mensagem {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #a12622;
+    font-size: 13px;
+}
+
+/* Página do documento */
+
+.pagina-documento {
+    margin-top: 37px;
+}
+
+.identificacao {
+    margin: 24px 0 14px;
+}
+
+.resultado {
+    max-width: 900px;
+}
+
+.imagem-documento {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 12px;
+    color: #333;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.voltar:hover {
+    background: #f5f5f5;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 600px) {
+
+    .pagina {
+        margin-top: 28px;
+    }
+
+    #consulta-form {
+        margin-left: 0;
+    }
+
+    .linha-titulo {
+        background: linear-gradient(
+            to right,
+            #e5a21a 0 38%,
+            #dedede 38% 100%
+        );
+    }
+
+}
