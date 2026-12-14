@@ -1,12 +1,6 @@
-
 const DOCUMENTOS = {
-
-    
-const DOCUMENTOS = {
-
     "SEFAZ20260054545ABVETRTR1": {
-        imagem: "documentos/documento001.jpg",
-        descricao: "Documento oficial"
+        imagem: "documentos_novos/documento001.jpg",
+        descricao: "Documento Oficial"
     }
-
 };
