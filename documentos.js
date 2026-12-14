@@ -1,24 +1,12 @@
 
 const DOCUMENTOS = {
 
-    "DEMO-2026-001": {
-        imagem: "documentos/documento-exemplo.svg",
-        descricao: "Documento demonstrativo"
-    },
+    
+const DOCUMENTOS = {
 
-    "ABC123": {
+    "SEFAZ20260054545ABVETRTR1": {
         imagem: "documentos/documento1.jpg",
-        descricao: "Documento ABC123"
-    },
-
-    "DEF456": {
-        imagem: "documentos/documento2.jpg",
-        descricao: "Documento DEF456"
-    },
-
-    "GHI789": {
-        imagem: "documentos/documento3.jpg",
-        descricao: "Documento GHI789"
+        descricao: "Documento oficial"
     }
 
 };
