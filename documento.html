@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Documento Consultado</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topo">
+
+        <div class="topo-conteudo">
+
+            <img src="assets/logo-ceara.png"
+                 alt="Governo do Estado do Ceará">
+
+        </div>
+
+    </header>
+
+    <main class="pagina pagina-documento">
+
+        <h1>Documento consultado</h1>
+
+        <div class="linha-titulo"></div>
+
+        <p id="identificacao" class="identificacao"></p>
+
+        <div id="resultado" class="resultado"></div>
+
+        <a class="voltar" href="index.html">
+            Voltar à consulta
+        </a>
+
+    </main>
+
+    <script src="documentos.js"></script>
+
+    <script>
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const codigo = (
+            parametros.get("codigo") || ""
+        ).trim().toUpperCase();
+
+        const documento = DOCUMENTOS[codigo];
+
+        const resultado = document.getElementById("resultado");
+
+        if (!documento) {
+
+            document.getElementById("identificacao").textContent =
+                "Código inválido ou documento não encontrado.";
+
+        } else {
+
+            document.getElementById("identificacao").textContent =
+                "Código verificador: " + codigo;
+
+            const imagem = document.createElement("img");
+
+            imagem.className = "imagem-documento";
+
+            imagem.src = documento.imagem;
+
+            imagem.alt = documento.descricao ||
+                "Imagem do documento";
+
+            imagem.onerror = function() {
+
+                resultado.textContent =
+                    "Imagem do documento não encontrada.";
+
+            };
+
+            resultado.appendChild(imagem);
+
+        }
+
+    </script>
+
+</body>
+</html>
