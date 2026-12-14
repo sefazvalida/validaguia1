@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de Documentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <img src="assets/logo-ceara.png" alt="Governo do Estado do Ceará — Secretaria da Fazenda">
+    </div>
+  </header>
+
+  <main class="pagina">
+    <h1>Consulta de Documentos</h1>
+    <div class="linha-titulo"></div>
+
+    <form id="consulta-form" class="formulario">
+      <label for="codigo">Código Verificador</label>
+      <input id="codigo" name="codigo" type="text" autocomplete="off"
+             aria-describedby="mensagem" required>
+      <button type="submit">Consultar</button>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="documentos.js"></script>
+  <script>
+    const form = document.getElementById('consulta-form');
+    const campo = document.getElementById('codigo');
+    const mensagem = document.getElementById('mensagem');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const codigo = campo.value.trim().toUpperCase();
+
+      if (!codigo) {
+        mensagem.textContent = 'Informe o código verificador.';
+        return;
+      }
+
+      if (!DOCUMENTOS[codigo]) {
+        mensagem.textContent = 'Documento não encontrado. Verifique o código informado.';
+        return;
+      }
+
+      window.location.href = `documento.html?codigo=${encodeURIComponent(codigo)}`;
+    });
+  </script>
+</body>
+</html>
